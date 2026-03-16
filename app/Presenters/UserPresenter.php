@@ -125,7 +125,11 @@ class UserPresenter extends Presenter
                 'title' => trans('admin/users/general.remote'),
                 'visible' => false,
                 'formatter' => 'trueFalseFormatter',
-            ],
+            ]
+        ];
+
+
+        $sensitive_fields = [
             [
                 'field' => 'email',
                 'searchable' => true,
@@ -201,8 +205,17 @@ class UserPresenter extends Presenter
                 'switchable' => true,
                 'title' => trans('general.zip'),
                 'visible' => false,
-            ],
+            ]
+        ];
 
+        // Add the sensitive fields in if the user can see them
+        if (auth()->user()->can('manageContactInfo')) {
+            foreach ($sensitive_fields as $sensitive_field) {
+                array_push($layout, $sensitive_field);
+            }
+        }
+
+        array_push($layout,
             [
                 'field' => 'locale',
                 'searchable' => true,
@@ -431,8 +444,8 @@ class UserPresenter extends Presenter
                 'formatter' => 'usersActionsFormatter',
                 'printIgnore' => true,
                 'class' => 'hidden-print',
-            ],
-        ];
+            ]
+        );
 
         return json_encode($layout);
     }
@@ -446,29 +459,6 @@ class UserPresenter extends Presenter
         return '';
     }
 
-    /**
-     * Returns the user full name, it simply concatenates
-     * the user first and last name.
-     *
-     * @return string
-     */
-    //    public function fullName()
-    //    {
-    //        if ($this->display_name) {
-    //            return 'kjdfh'.html_entity_decode($this->display_name, ENT_QUOTES | ENT_XML1, 'UTF-8');
-    //        }
-    //        return 'roieuoe'.html_entity_decode($this->first_name.' '.$this->last_name, ENT_QUOTES | ENT_XML1, 'UTF-8');
-    //    }
-
-    //    /**
-    //     * Standard accessor.
-    //     * @TODO Remove presenter::fullName() entirely?
-    //     * @return string
-    //     */
-    //    public function name()
-    //    {
-    //        return $this->fullName();
-    //    }
 
     /**
      * Returns the user Gravatar image url.
@@ -557,4 +547,6 @@ class UserPresenter extends Presenter
 
         return '<span class="'.(($this->deleted_at != '') ? 'deleted' : '').'">'.e($this->display_name).'</span>';
     }
+
+
 }
