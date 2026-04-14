@@ -1306,8 +1306,20 @@ Route::group(['prefix' => 'v1', 'middleware' => ['api', 'api-throttle:api']], fu
                 Api\ReportsController::class,
                 'index',
             ]
-        )->name('api.activity.index');
-    }); // end reports api routes
+            )->name('api.activity.index');
+
+            Route::get('expiring-assets',
+            [
+                Api\ReportsController::class,
+                'expiringAssetsReport',
+            ])->name('api.expiring-assets');
+
+            Route::get('expiring-licenses',
+            [
+                Api\ReportsController::class,
+                'expiringLicensesReport',
+            ])->name('api.expiring-licenses');
+        });// end reports api routes
 
     /**
      * Version API routes
